@@ -3,189 +3,368 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Miguel Pizarro Díaz — Portfolio</title>
+<title>Miguel Pizarro Díaz — Software Engineer</title>
+<meta name="description" content="Portfolio de Miguel Pizarro Díaz, estudiante de 4º de Ingeniería Informática (Ingeniería del Software) en la Universidad de Córdoba. Buscando prácticas en 2027.">
+<meta property="og:title" content="Miguel Pizarro Díaz — Software Engineer">
+<meta property="og:description" content="Estudiante de Ingeniería Informática (UCO) · Ingeniería del Software e IA · Buscando prácticas en 2027.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0b0f17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='%23d4a94a'%3EMP%3C/text%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #0d1117;
-    --bg-alt: #161b22;
-    --border: #30363d;
-    --text: #c9d1d9;
-    --text-dim: #8b949e;
-    --accent: #58a6ff;
+    --bg: #0b0f17;
+    --bg-alt: #111827;
+    --card: #131b2a;
+    --border: #243043;
+    --text: #e5e9f0;
+    --text-dim: #9aa5b8;
+    --accent: #d4a94a;
+    --accent-soft: rgba(212, 169, 74, 0.12);
+    --blue: #7aa7ff;
+    --radius: 14px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
   }
-  header {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 80px 24px 40px;
-    text-align: center;
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  /* Barra superior */
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(11, 15, 23, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
   }
-  header h1 { font-size: 2.2rem; margin-bottom: 8px; }
-  header p.role { color: var(--accent); font-weight: 600; margin-bottom: 16px; }
-  header p.desc { color: var(--text-dim); max-width: 560px; margin: 0 auto; }
-  nav {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    margin-top: 28px;
-    flex-wrap: wrap;
+  .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-weight: 700; color: var(--text); letter-spacing: 0.02em; }
+  .brand span { color: var(--accent); }
+  .topbar nav { display: flex; gap: 22px; }
+  .topbar nav a { color: var(--text-dim); font-size: 0.92rem; }
+  .topbar nav a:hover { color: var(--text); text-decoration: none; }
+
+  /* Portada */
+  .hero { padding: 88px 0 72px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(212, 169, 74, 0.35);
+    padding: 5px 12px; border-radius: 999px; margin-bottom: 24px;
   }
-  nav a {
-    color: var(--text);
-    text-decoration: none;
-    border: 1px solid var(--border);
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-size: 0.9rem;
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .hero h1 { font-size: clamp(2.3rem, 6vw, 3.6rem); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .hero .role { font-size: 0.85rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 22px; }
+  .hero p.lead { font-size: 1.12rem; color: var(--text-dim); max-width: 640px; margin-bottom: 32px; }
+  .hero p.lead strong { color: var(--text); font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+    border: 1px solid var(--border); color: var(--text); background: var(--bg-alt);
+    transition: border-color .15s, transform .15s;
   }
-  nav a:hover { border-color: var(--accent); color: var(--accent); }
-  section {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 40px 24px;
-    border-top: 1px solid var(--border);
+  .btn:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #17120a; }
+  .btn.primary:hover { filter: brightness(1.08); }
+
+  /* Secciones */
+  section { padding: 64px 0; border-top: 1px solid var(--border); }
+  .eyebrow { font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  section h2 { font-size: 1.8rem; letter-spacing: -0.01em; margin-bottom: 28px; }
+
+  /* Sobre mí */
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: start; }
+  .about p { color: var(--text-dim); margin-bottom: 14px; }
+  .facts { list-style: none; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+  .facts li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 0.93rem; }
+  .facts li:last-child { border-bottom: 0; }
+  .facts span:first-child { color: var(--text-dim); }
+  .facts span:last-child { text-align: right; }
+
+  /* Trayectoria */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
+  .item { position: relative; margin-bottom: 30px; }
+  .item:last-child { margin-bottom: 0; }
+  .item::before {
+    content: ""; position: absolute; left: -28px; top: 7px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
   }
-  section h2 {
-    font-size: 1.4rem;
-    margin-bottom: 20px;
+  .item .when { font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+  .item h3 { font-size: 1.08rem; margin: 2px 0; }
+  .item .where { color: var(--text-dim); font-size: 0.95rem; }
+  .item p { color: var(--text-dim); font-size: 0.95rem; margin-top: 6px; }
+
+  /* Proyectos */
+  .featured {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 30px; margin-bottom: 24px;
   }
-  .about-list { list-style: none; }
-  .about-list li { margin-bottom: 10px; color: var(--text-dim); }
-  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .badges img { height: 28px; }
-  .projects { display: grid; gap: 20px; }
+  .featured .head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+  .featured .head img { width: 48px; height: 48px; border-radius: 12px; }
+  .featured h3 { font-size: 1.45rem; }
+  .featured .tagline { color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+  .featured p { color: var(--text-dim); margin-bottom: 14px; }
+  .featured ul { color: var(--text-dim); margin: 0 0 16px 18px; font-size: 0.95rem; }
+  .featured ul li { margin-bottom: 4px; }
+  .shots { display: flex; gap: 12px; justify-content: center; align-items: flex-start; }
+  .shots img {
+    width: 48%; max-width: 190px; border-radius: 18px; border: 1px solid var(--border);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+  .shots img:nth-child(2) { margin-top: 36px; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .card {
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px 24px;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px 24px; display: flex; flex-direction: column;
+    transition: border-color .15s, transform .15s;
   }
-  .card h3 { font-size: 1.1rem; margin-bottom: 6px; }
-  .card .stack { color: var(--accent); font-size: 0.85rem; margin-bottom: 10px; display: block; }
-  .card p { color: var(--text-dim); margin-bottom: 12px; }
-  .card a {
-    color: var(--accent);
-    text-decoration: none;
-    font-size: 0.9rem;
+  .card:hover { border-color: #3a4a63; transform: translateY(-2px); }
+  .grid .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .card h3 { font-size: 1.1rem; margin-bottom: 4px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .card p { color: var(--text-dim); font-size: 0.94rem; margin: 8px 0 14px; flex: 1; }
+  .links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.92rem; font-weight: 600; }
+  .note { color: var(--text-dim); font-size: 0.88rem; }
+  .pill {
+    font-size: 0.72rem; font-weight: 500; color: var(--text-dim);
+    border: 1px solid var(--border); border-radius: 999px; padding: 1px 10px;
   }
-  .card a:hover { text-decoration: underline; }
-  .card .tag {
-    display: inline-block;
-    font-size: 0.75rem;
-    color: var(--text-dim);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 2px 10px;
-    margin-left: 8px;
-    vertical-align: middle;
-    font-weight: 400;
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 0.78rem; color: var(--blue); background: rgba(122, 167, 255, 0.08);
+    border: 1px solid rgba(122, 167, 255, 0.22); border-radius: 6px; padding: 2px 8px;
   }
-  .card .note { color: var(--text-dim); font-size: 0.85rem; }
-  .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-  .contact-links img { height: 32px; }
-  footer {
-    text-align: center;
-    padding: 30px 24px 60px;
-    color: var(--text-dim);
-    font-size: 0.85rem;
+
+  /* Habilidades */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .skills .card h3 { font-size: 0.82rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 12px; }
+  .skills .card:hover { transform: none; }
+  .soft { margin-top: 20px; }
+
+  /* Contacto */
+  .contact { text-align: center; }
+  .contact p { color: var(--text-dim); max-width: 560px; margin: 0 auto 26px; }
+  .contact .actions { justify-content: center; }
+
+  footer { text-align: center; color: var(--text-dim); font-size: 0.85rem; padding: 32px 24px 48px; border-top: 1px solid var(--border); }
+
+  @media (max-width: 760px) {
+    .topbar nav { display: none; }
+    .hero { padding: 56px 0 48px; }
+    .about, .featured, .grid, .skills { grid-template-columns: 1fr; }
+    .featured { padding: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn, .card { transition: none; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Miguel Pizarro Díaz</h1>
-  <p class="role">Estudiante de Ingeniería Informática · Orientación Frontend</p>
-  <p class="desc">Estudiante de 4º curso de Ingeniería Informática en la Universidad de Córdoba. Actualmente en búsqueda de prácticas y oportunidades para colaborar en proyectos reales.</p>
-  <nav>
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#skills">Skills</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
-</header>
-
-<section id="sobre-mi">
-  <h2>🌍 Sobre mí</h2>
-  <ul class="about-list">
-    <li>🎓 Estudiante de Ingeniería Informática, Universidad de Córdoba (4º curso).</li>
-    <li>💻 Orientado al desarrollo Frontend, con base en proyectos académicos Java / HTML / CSS.</li>
-    <li>🔍 En búsqueda activa de prácticas y oportunidades de colaboración con empresas.</li>
-    <li>🌱 Aprendiendo y mejorando constantemente mis habilidades técnicas.</li>
-  </ul>
-</section>
-
-<section id="skills">
-  <h2>👨‍💻 Stack técnico</h2>
-  <div class="badges">
-    <img src="https://img.shields.io/badge/java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
-    <img src="https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-    <img src="https://img.shields.io/badge/css3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-    <img src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54" alt="Python">
-    <img src="https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
-    <img src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB" alt="React">
-    <img src="https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="Tailwind CSS">
-    <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
-    <img src="https://img.shields.io/badge/flask-%23000.svg?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
-    <img src="https://img.shields.io/badge/Git-E34F26?style=for-the-badge&logo=git&logoColor=white" alt="Git">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+<div class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Miguel<span>.</span></a>
+    <nav>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#trayectoria">Trayectoria</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </div>
-</section>
+</div>
 
-<section id="proyectos">
-  <h2>🚀 Proyectos destacados</h2>
-  <div class="projects">
-    <div class="card">
-      <h3>PriceWatch — Monitor de precios</h3>
-      <span class="stack">Python · Flask · BeautifulSoup · Slack API</span>
-      <p>Monitor automático de precios para cualquier tienda online: revisa productos configurados mediante selectores CSS, guarda el histórico y envía alertas con formato a Slack cuando detecta una bajada (con umbral configurable). Incluye un dashboard web en Flask para gestionar productos y consultar el histórico sin tocar código, y está pensado para ejecutarse a diario vía cron.</p>
-      <a href="https://github.com/Miguelpd4/pricewatch-monitor-precios" target="_blank">🔗 Ver repositorio</a>
+<main id="inicio">
+  <header class="hero">
+    <div class="wrap">
+      <div class="status">Buscando prácticas curriculares · 2027</div>
+      <h1>Miguel Pizarro Díaz</h1>
+      <p class="role">Software Engineer · Ingeniería Informática</p>
+      <p class="lead">Estudiante de 4º del <strong>Grado en Ingeniería Informática</strong> (mención en <strong>Ingeniería del Software</strong>) en la Universidad de Córdoba y alumno colaborador en el <strong>Departamento de Ciencia de la Computación e Inteligencia Artificial</strong>. Desarrollo aplicaciones móviles y web de principio a fin, y me interesa sobre todo el software que integra inteligencia artificial.</p>
+      <div class="actions">
+        <a class="btn primary" href="#proyectos">Ver proyectos</a>
+        <a class="btn" href="mailto:miguelpizarrodiaz@gmail.com">Escríbeme</a>
+        <a class="btn" href="https://github.com/Miguelpd4" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/miguel-pizarro-d%C3%ADaz/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
     </div>
-    <div class="card">
-      <h3>Zenith Gym <span class="tag">🔒 Repositorio privado</span></h3>
-      <span class="stack">React · TypeScript · Tailwind CSS · shadcn/ui · Supabase</span>
-      <p>Aplicación web completa de gestión de gimnasio con autenticación y control de acceso por roles (socio, entrenador y administrador): reserva de clases, rutinas de entrenamiento, seguimiento del progreso, pagos, promociones y estadísticas. Backend en Supabase (PostgreSQL con Row Level Security).</p>
-      <span class="note">Código disponible bajo petición.</span>
-    </div>
-    <div class="card">
-      <h3>Tato <span class="tag">🚧 En desarrollo</span></h3>
-      <span class="stack">HTML · CSS · JavaScript · Three.js</span>
-      <p>Aplicación móvil de mundo virtual: un jardín en 3D interactivo renderizado en el navegador con Three.js, con interfaz adaptada a pantallas táctiles y modo claro/oscuro.</p>
-      <span class="note">Proyecto en fase inicial · repositorio privado.</span>
-    </div>
-    <div class="card">
-      <h3>PW-main</h3>
-      <span class="stack">Java · HTML · CSS</span>
-      <p>Proyecto grupal de la asignatura Programación Web (UCO): sistema de gestión para un club náutico, con modelado de entidades (alquiler, embarcaciones, inscripciones, patrones), informe técnico y modelo relacional de base de datos.</p>
-      <a href="https://github.com/Miguelpd4/PW-main" target="_blank">🔗 Ver repositorio</a>
-    </div>
-    <div class="card">
-      <h3>MDAS_P2-commons-io</h3>
-      <span class="stack">Java</span>
-      <p>Ejercicio práctico sobre la librería Apache Commons IO, centrado en la mejora de la calidad del código y buenas prácticas de nombrado.</p>
-      <a href="https://github.com/Miguelpd4/MDAS_P2-commons-io" target="_blank">🔗 Ver repositorio</a>
-    </div>
-  </div>
-</section>
+  </header>
 
-<section id="contacto">
-  <h2>📫 Contacto</h2>
-  <div class="contact-links">
-    <a href="mailto:miguepizarrodiaz@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"></a>
-    <a href="https://www.linkedin.com/in/miguel-pizarro-d%C3%ADaz/" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-    <a href="https://github.com/Miguelpd4" target="_blank"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
-  </div>
-</section>
+  <section id="sobre-mi">
+    <div class="wrap">
+      <p class="eyebrow">Sobre mí</p>
+      <h2>Aprendo rápido y me gusta construir cosas que se usan</h2>
+      <div class="about">
+        <div>
+          <p>Estoy terminando el Grado en Ingeniería Informática en la Escuela Politécnica Superior de Córdoba. En la carrera y por mi cuenta he trabajado con React Native, React, TypeScript, Python y Java, y con backends en Supabase y PostgreSQL.</p>
+          <p>Trabajo bien en equipo: el proyecto del que más orgulloso estoy, COPI, lo hicimos cinco personas con Scrum, sprints semanales y revisión de código en cada PR. Antes, fui miembro del Consejo de Estudiantes.</p>
+          <p>Busco unas <strong>prácticas curriculares en 2027</strong> en una empresa donde pueda aportar en desarrollo de software y seguir creciendo en IA.</p>
+        </div>
+        <ul class="facts">
+          <li><span>Ubicación</span><span>Córdoba, España</span></li>
+          <li><span>Estudios</span><span>Ing. Informática · 2023–2027</span></li>
+          <li><span>Mención</span><span>Ingeniería del Software</span></li>
+          <li><span>Inglés</span><span><a href="https://drive.google.com/file/d/1kWlqwH2zR4uFwFMccppWIic1DugDlSDr/view?usp=drive_link" target="_blank" rel="noopener">B2 Cambridge</a></span></li>
+          <li><span>Español</span><span>Nativo</span></li>
+          <li><span>Carné</span><span>Permiso B</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-<footer>
-  © 2026 Miguel Pizarro Díaz
-</footer>
+  <section id="trayectoria">
+    <div class="wrap">
+      <p class="eyebrow">Trayectoria</p>
+      <h2>Formación y experiencia</h2>
+      <div class="timeline">
+        <div class="item">
+          <div class="when">Octubre 2025 — Presente</div>
+          <h3>Alumno colaborador</h3>
+          <div class="where">Departamento de Ciencia de la Computación e Inteligencia Artificial · Universidad de Córdoba</div>
+        </div>
+        <div class="item">
+          <div class="when">2026</div>
+          <h3>Curso en Inteligencia Artificial</h3>
+          <div class="where">Miguel Baena · <a href="https://drive.google.com/file/d/1kEzhA_MiCURlirQAQlc1Chx3CqCdaLf1/view?usp=sharing" target="_blank" rel="noopener">Ver justificante</a></div>
+        </div>
+        <div class="item">
+          <div class="when">2023 — 2027</div>
+          <h3>Grado en Ingeniería Informática</h3>
+          <div class="where">Escuela Politécnica Superior de Córdoba · Universidad de Córdoba</div>
+          <p>Mención en Ingeniería del Software.</p>
+        </div>
+        <div class="item">
+          <div class="when">2023 — 2024</div>
+          <h3>Miembro del Consejo de Estudiantes</h3>
+          <div class="where">Universidad de Córdoba</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <p class="eyebrow">Proyectos</p>
+      <h2>Lo que he construido</h2>
+
+      <article class="featured">
+        <div>
+          <div class="head">
+            <img src="assets/copi-icono.png" alt="Icono de COPI">
+            <div>
+              <h3>COPI</h3>
+              <div class="tagline">Toca. Sube. Viaja.</div>
+            </div>
+          </div>
+          <p>App móvil que convierte un coche en una sala multijugador: los pasajeros entran tocando una pegatina NFC o escaneando un QR, comparten música, juegan durante el viaje y, al llegar, la app reparte los gastos por los kilómetros de cada uno.</p>
+          <ul>
+            <li>Sala en tiempo real, música con YouTube, juegos geolocalizados y mapa en vivo con ruta y hora de llegada.</li>
+            <li>Reparto de gastos por tramos con GPS, pagos con PayPal.me o Bizum y órdenes por voz en el modo conductor.</li>
+            <li>Backend en Supabase con RLS estricto, Realtime, Edge Functions y pg_cron; pruebas con Jest y pgTAP.</li>
+            <li>Proyecto en equipo de 5 personas para Sistemas Móviles (UCO), con Scrum y revisión de código.</li>
+          </ul>
+          <div class="chips" style="margin-bottom:16px">
+            <span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">TypeScript</span>
+            <span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">NFC</span><span class="chip">Jest</span>
+          </div>
+          <div class="links">
+            <a href="https://copi-navy.vercel.app" target="_blank" rel="noopener">Ver la web →</a>
+            <a href="https://github.com/Miguelpd4/Sistemas-Moviles" target="_blank" rel="noopener">Repositorio →</a>
+          </div>
+        </div>
+        <div class="shots">
+          <img src="assets/copi-sala.jpg" alt="Pantalla de la sala de COPI con los pasajeros en sus asientos" loading="lazy">
+          <img src="assets/copi-modo-conductor.jpg" alt="Modo conductor de COPI" loading="lazy">
+        </div>
+      </article>
+
+      <div class="grid">
+        <div class="card">
+          <h3>PriceWatch</h3>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Flask</span><span class="chip">BeautifulSoup</span><span class="chip">Slack API</span></div>
+          <p>Monitor automático de precios para cualquier tienda online. Revisa productos con selectores CSS, guarda el histórico y avisa por Slack cuando el precio baja de un umbral. Incluye un panel web en Flask y se ejecuta a diario con cron.</p>
+          <div class="links"><a href="https://github.com/Miguelpd4/pricewatch-monitor-precios" target="_blank" rel="noopener">Repositorio →</a></div>
+        </div>
+        <div class="card">
+          <h3>Zenith Gym <span class="pill">Repositorio privado</span></h3>
+          <div class="chips"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Tailwind</span><span class="chip">shadcn/ui</span><span class="chip">Supabase</span></div>
+          <p>Aplicación web de gestión de gimnasio con roles de socio, entrenador y administrador: reservas de clases, rutinas, seguimiento del progreso, pagos y estadísticas, sobre PostgreSQL con Row Level Security.</p>
+          <span class="note">Código disponible bajo petición.</span>
+        </div>
+        <div class="card">
+          <h3>PW-main</h3>
+          <div class="chips"><span class="chip">Java</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+          <p>Proyecto en grupo de Programación Web (UCO): sistema de gestión de un club náutico con modelado de entidades (alquileres, embarcaciones, inscripciones y patrones), modelo relacional e informe técnico.</p>
+          <div class="links"><a href="https://github.com/Miguelpd4/PW-main" target="_blank" rel="noopener">Repositorio →</a></div>
+        </div>
+        <div class="card">
+          <h3>Tato <span class="pill">En desarrollo</span></h3>
+          <div class="chips"><span class="chip">JavaScript</span><span class="chip">Three.js</span></div>
+          <p>Mundo virtual para móvil: un jardín 3D interactivo en el navegador, con interfaz táctil y modo claro y oscuro.</p>
+          <span class="note">Proyecto en fase inicial · repositorio privado.</span>
+        </div>
+        <div class="card">
+          <h3>MDAS · Commons IO</h3>
+          <div class="chips"><span class="chip">Java</span><span class="chip">Refactorización</span></div>
+          <p>Práctica sobre la librería Apache Commons IO centrada en la calidad del código: refactorización y buenas prácticas de nombrado.</p>
+          <div class="links"><a href="https://github.com/Miguelpd4/MDAS_P2-commons-io" target="_blank" rel="noopener">Repositorio →</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="wrap">
+      <p class="eyebrow">Habilidades</p>
+      <h2>Con qué trabajo</h2>
+      <div class="skills">
+        <div class="card">
+          <h3>Lenguajes</h3>
+          <div class="chips"><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">Python</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+        </div>
+        <div class="card">
+          <h3>Frameworks</h3>
+          <div class="chips"><span class="chip">React Native</span><span class="chip">Expo</span><span class="chip">React</span><span class="chip">Flask</span><span class="chip">Tailwind CSS</span><span class="chip">Three.js</span></div>
+        </div>
+        <div class="card">
+          <h3>Backend y herramientas</h3>
+          <div class="chips"><span class="chip">Supabase</span><span class="chip">PostgreSQL</span><span class="chip">Git / GitHub</span><span class="chip">Jest</span><span class="chip">Vercel</span><span class="chip">Scrum</span></div>
+        </div>
+      </div>
+      <div class="card soft">
+        <h3 style="font-size:0.82rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px">Habilidades personales</h3>
+        <div class="chips"><span class="chip">Trabajo en equipo</span><span class="chip">Capacidad de aprendizaje</span><span class="chip">Resolución de problemas</span><span class="chip">Adaptabilidad</span><span class="chip">Organización</span><span class="chip">Responsabilidad</span><span class="chip">Comunicación</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contacto</p>
+      <h2>¿Hablamos?</h2>
+      <p>Si buscáis a alguien para prácticas en 2027 en desarrollo de software o IA, estaré encantado de contaros más.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:miguelpizarrodiaz@gmail.com">miguelpizarrodiaz@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/miguel-pizarro-d%C3%ADaz/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Miguelpd4" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Miguel Pizarro Díaz · Córdoba</footer>
 
 </body>
 </html>
